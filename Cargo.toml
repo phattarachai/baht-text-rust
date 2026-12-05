@@ -1,0 +1,39 @@
+[package]
+name = "baht-text-laravel-rust"
+version = "0.1.0"
+edition = "2024"
+rust-version = "1.99"
+authors = ["Phattarachai Chaimongkol"]
+description = "Thai baht amounts in words for Laravel for Rust, as Excel's BAHTTEXT writes them: exact decimals, satang rounding, and a MiniJinja filter"
+license = "MIT"
+repository = "https://github.com/phattarachai/baht-text-rust"
+documentation = "https://github.com/phattarachai/baht-text-rust/tree/main/docs"
+readme = "README.md"
+keywords = ["laravel", "thai", "baht", "bahttext", "currency"]
+categories = ["localization", "value-formatting", "web-programming"]
+include = ["/src/", "/tests/", "/build.rs", "/docs/", "/README.md", "/LICENSE.md", "/CHANGELOG.md", "/Cargo.lock"]
+
+[lib]
+name = "baht_text"
+
+[features]
+default = ["minijinja"]
+## The `baht_text` filter for MiniJinja views, and the service provider that registers it.
+minijinja = ["laravel/minijinja", "dep:spatie-laravel-package-tools"]
+
+[dependencies]
+laravel = { package = "laravel-rust", version = ">=0.2.0, <1.0", default-features = false }
+spatie-laravel-package-tools = { version = ">=0.1.5, <1.0", optional = true }
+
+[dev-dependencies]
+tempfile = "3"
+tokio = { version = "1", features = ["macros", "rt-multi-thread"] }
+
+[lints.rust]
+unsafe_code = "forbid"
+missing_docs = "warn"
+missing_debug_implementations = "warn"
+
+[profile.release]
+lto = "thin"
+strip = true
